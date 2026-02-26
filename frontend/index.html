@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HIPAA De-Identification System</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .box {
+            flex: 1;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>AI-Powered HIPAA Medical De-Identification</h1>
+
+<input type="file" id="fileInput">
+<br>
+<button onclick="uploadFile()">De-Identify</button>
+
+<div class="container">
+    <div class="box">
+        <h3>Original Text</h3>
+        <textarea id="original"></textarea>
+    </div>
+
+    <div class="box">
+        <h3>De-Identified Text</h3>
+        <textarea id="deidentified"></textarea>
+    </div>
+</div>
+
+<script>
+async function uploadFile() {
+    const file = document.getElementById("fileInput").files[0];
+
+    if (!file) {
+        alert("Please select a file first.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("http://127.0.0.1:8000/deidentify", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("original").value = data.original_text;
+    document.getElementById("deidentified").value = data.deidentified_text;
+}
+</script>
+
+</body>
+</html>

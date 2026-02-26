@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  hipaa-deid-api:
+    build: .
+    container_name: hipaa-deid-system
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./temp:/app/temp
+    restart: unless-stopped
