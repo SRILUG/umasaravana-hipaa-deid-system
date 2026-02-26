@@ -16,7 +16,7 @@ def deidentify_text(text):
         language="en"
     )
 
-    operators = {} x
+    operators = {}
 
     for r in results:
 
